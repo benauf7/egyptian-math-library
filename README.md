@@ -1,11 +1,78 @@
-# مكتبة الرياضيات الشخصية (Personal Mathematics Library)
-### أرشيف المناهج المعتمدة رسمياً في مصر من الصف الرابع الابتدائي حتى أولى بكالوريا (2020 - 2027)
+# Egyptian Math Library · مكتبة الرياضيات الشخصية
 
-تطبيق ويب تعليمي شامل، عالي الأداء ومكتمل الإنتاج (Production-Ready) صُمم ليكون المرجع الشخصي الأكاديمي الدائم لمراجعة جميع معارف وقوانين ومناهج الرياضيات التي درسها الطالب في مسيرته المدرسية المصرية، مع الالتزام الصارم بتوثيق **المنهج القديم** الذي درسه الطالب قبل وصول تغييرات وتطويرات نظام التعليم 2.0 لكل صف دراسي، وصولاً إلى منهج **أولى بكالوريا (الصف الأول الثانوي)** المعتمد للعام الدراسي الحالي **2026/2027**.
+A single-page Arabic (RTL) library that keeps the whole Egyptian school maths curriculum in one place, from grade 4 primary up to first secondary (2020–2027): lessons, a formula reference, a factoring guide, a study timeline, review tracking, a dashboard, an admin panel and a full PDF book export.
+
+**Live demo:** https://benauf7.github.io/egyptian-math-library/
+
+![Egyptian Math Library home screen](docs/screenshots/home.png)
+
+[English](#english) · [العربية](#الوثائق-بالعربية)
 
 ---
 
-## 🌟 ميزات التطبيق الرئيسية
+## English
+
+### What it is
+
+The app documents the Egyptian maths curriculum the way it was actually taught, year by year, and keeps every lesson, formula and method in one searchable place. The interface is Arabic and right-to-left; formulas are rendered with KaTeX and written with the school notation used in Egypt (س، ص، ع، نق، ط).
+
+What is inside:
+
+- **140 formulas** and **35 lessons**, each lesson built from 20 parts (definitions, rules, when to use them, worked examples, common mistakes, shortcuts, sources).
+- **8 factoring methods** and a separate methods section for solving equations, word problems and geometry proofs.
+- **Study timeline** across 7 school years, 2020/2021 to 2026/2027.
+- **Dashboard** with review progress, favourites and "needs review" lists.
+- **Admin panel** for users, laws, backups and email settings.
+- **PDF book export** (cover, table of contents, print styles) plus dark mode.
+- **Search** in Arabic, English and maths symbols, with filters by stage, grade, year and type.
+
+### Stack
+
+| Layer | What |
+| --- | --- |
+| UI | React 18 + TypeScript |
+| Build | Vite 5 |
+| Styling | Tailwind CSS 3 (dark mode, print styles) |
+| Maths | KaTeX 0.16 |
+| Icons | lucide-react |
+| Data | TypeScript modules in `src/data/` |
+| Storage | IndexedDB with a localStorage fallback (local-first) |
+| Tests | Vitest 2 + a curriculum validation script |
+
+### Run it locally
+
+Needs Node.js 18 or newer.
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
+
+Other scripts:
+
+```bash
+npm run build      # type-check with tsc, then build into dist/
+npm run preview    # serve the production build
+npm test           # Vitest suite (search, filters, KaTeX/RTL, storage, curriculum)
+npm run validate   # checks every lesson and formula against its school year
+```
+
+### Deployment
+
+- **GitHub Pages** (the live demo): every push to `main` runs `.github/workflows/deploy.yml`, builds the app and publishes `dist/`. The workflow sets `GITHUB_ACTIONS=true`, which is what makes `vite.config.ts` build with the `/egyptian-math-library/` base path so assets load under the repository subpath. To publish it yourself, set **Settings → Pages → Source** to **GitHub Actions** and push to `main`.
+- **Vercel**: `vercel.json` is included and the `api/` folder holds the serverless email handlers.
+
+### Known limits of the online demo
+
+- The Pages demo is a static build. The serverless endpoints in `api/` do not run there, so the email features (SMTP settings, sending verification mail) only work when you run the Node server (`npm start`) or deploy to Vercel.
+- Accounts, favourites and review progress are stored in your own browser (IndexedDB/localStorage). The admin dashboard manages those local records; there is no shared server database, so anything you do in the demo stays on your device.
+- Content is a personal study reference, not an official Ministry publication.
+
+---
+
+## الوثائق بالعربية
+
+### 🌟 ميزات التطبيق الرئيسية
 
 1. **التحقيق الأكاديمي الصارم للمناهج والسنوات الدراسية:**
    - نظام Versioning كامل يمنع تسرب أو خلط أي محتوى من المناهج الحديثة لصفوف المنهج القديم.
@@ -60,7 +127,7 @@
 
 ---
 
-## 🛠 التقنيات المستخدمة (Tech Stack)
+### 🛠 التقنيات المستخدمة (Tech Stack)
 
 - **Frontend Framework:** React 18 + TypeScript
 - **Bundler & Build Tool:** Vite 5
@@ -72,7 +139,7 @@
 
 ---
 
-## 📁 هيكلية المشروع (Folder Structure)
+### 📁 هيكلية المشروع (Folder Structure)
 
 ```text
 cosin/
@@ -135,32 +202,32 @@ cosin/
 
 ---
 
-## 🚀 كيفية تشغيل وبناء المشروع
+### 🚀 كيفية تشغيل وبناء المشروع
 
-### 1. تثبيت الحزم (Dependencies):
+#### 1. تثبيت الحزم (Dependencies):
 ```bash
 npm install
 ```
 
-### 2. تشغيل المشروع في بيئة التطوير (Dev Server):
+#### 2. تشغيل المشروع في بيئة التطوير (Dev Server):
 ```bash
 npm run dev
 ```
 سيعمل التطبيق محلياً على: `http://localhost:3000`
 
-### 3. تشغيل سكربت التحقق الأكاديمي للمناهج (Validation Script):
+#### 3. تشغيل سكربت التحقق الأكاديمي للمناهج (Validation Script):
 ```bash
 npm run validate
 ```
 يقوم هذا السكربت بفحص كل درس وقانون والتأكد من مطابقة السنة الدراسية للصف الدراسي وعدم تسرب أي منهج حديث إلى المناهج القديمة.
 
-### 4. تشغيل الاختبارات الآلية (Test Suite):
+#### 4. تشغيل الاختبارات الآلية (Test Suite):
 ```bash
 npm test
 ```
 تشغيل جميع اختبارات Vitest (18 اختباراً لوظائف البحث، الفلاتر، سلامة KaTeX، التخزين، والمناهج).
 
-### 5. بناء نسخة الإنتاج (Production Build):
+#### 5. بناء نسخة الإنتاج (Production Build):
 ```bash
 npm run build
 ```
@@ -168,11 +235,11 @@ npm run build
 
 ---
 
-## 📝 دليل إدارة وتعديل المحتوى
+### 📝 دليل إدارة وتعديل المحتوى
 
 تم عزل جميع البيانات بالكامل داخل مجلد `src/data/` بصيغة TypeScript واضحة لتسهيل الإضافة والتعديل دون الحاجة لتعديل كود الواجهة:
 
-### 1. كيفية إضافة درس جديد (`src/data/lessons/`):
+#### 1. كيفية إضافة درس جديد (`src/data/lessons/`):
 افتح الملف المناسب لمرحلة الدرس (مثلاً `prep_lessons.ts`) وأضف كائناً جديداً يتبع واجهة `MathLesson`:
 ```typescript
 {
@@ -208,7 +275,7 @@ npm run build
 }
 ```
 
-### 2. كيفية إضافة قانون جديد (`src/data/formulas/`):
+#### 2. كيفية إضافة قانون جديد (`src/data/formulas/`):
 افتح ملف القوانين المعني (مثال: `sec_formulas.ts`) وأضف القانون بصيغة `MathFormula`:
 ```typescript
 {
@@ -234,14 +301,14 @@ npm run build
 }
 ```
 
-### 3. كيفية إضافة سنة دراسية جديدة:
+#### 3. كيفية إضافة سنة دراسية جديدة:
 1. افتح `src/data/types.ts` وأضف السنة في نوع `AcademicYear`.
 2. افتح `src/data/curriculum/grades.ts` وأضف كائن الصف الجديد ببيانات الكتاب الرسمي وتوصيف المنهاج.
 3. حدد نوع المنهج (`curriculum_version`).
 
 ---
 
-## 🖨️ كيفية إنشاء وتصدير كتاب المكتبة (PDF)
+### 🖨️ كيفية إنشاء وتصدير كتاب المكتبة (PDF)
 
 1. ادخل على تبويب **"كتاب المكتبة (PDF)"** من الشريط العلوي.
 2. يمكنك اختيار طباعة **الكتاب كاملاً** أو تخصيص الطباعة للمرحلة الابتدائية، الإعدادية، أو أولى بكالوريا فقط.
